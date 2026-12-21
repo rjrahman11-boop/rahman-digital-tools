@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>রহমান ডিজিটাল টুলস | Rahman Digital Tools</title>
+    <meta name="siteName" content="রহমান ডিজিটাল টুলস">
+    <meta name="siteDescription" content="ফটো এডিটিং, অফিস ও দৈনন্দিন কম্পিউটার কাজের সহজ সব ফ্রি টুলস এক জায়গায়">
+    <meta name="description" content="ফটো এডিটিং, অফিস ও দৈনন্দিন কম্পিউটার কাজের সহজ সব ফ্রি টুলস এক জায়গায়">
+    <meta property="og:site_name" content="রহমান ডিজিটাল টুলস">
+    <meta property="og:title" content="রহমান ডিজিটাল টুলস | Rahman Digital Tools">
+    <meta property="og:description" content="ফটো এডিটিং, অফিস ও দৈনন্দিন কম্পিউটার কাজের সহজ সব ফ্রি টুলস এক জায়গায়">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        body {
+            background-color: #f4f7f6;
+            color: #333;
+            line-height: 1.6;
+        }
+        header {
+            background: linear-gradient(135deg, #0d6efd, #0a58ca);
+            color: white;
+            text-align: center;
+            padding: 2.5rem 1rem;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        header img {
+            display: block;
+            width: 100%;
+            max-height: 250px;
+            object-fit: cover;
+            border-radius: 12px;
+            margin-bottom: 1rem;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+        header h1 {
+            font-size: 2.2rem;
+            margin-bottom: 0.5rem;
+        }
+        header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+        .container {
+            max-width: 1100px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+        .section-title {
+            font-size: 1.4rem;
+            color: #0d6efd;
+            margin-bottom: 1rem;
+            border-bottom: 2px solid #0d6efd;
+            display: inline-block;
+            padding-bottom: 0.2rem;
+        }
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2.5rem;
+        }
+        .card {
+            background: white;
+            border-radius: 10px;
+            padding: 1.5rem;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            transition: transform 0.2s, box-shadow 0.2s;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 15px rgba(0,0,0,0.12);
+        }
+        .card h3 {
+            font-size: 1.25rem;
+            margin-bottom: 0.5rem;
+            color: #222;
+        }
+        .card p {
+            font-size: 0.95rem;
+            color: #555;
+            margin-bottom: 1.2rem;
+        }
+        .btn {
+            display: inline-block;
+            text-align: center;
+            background-color: #0d6efd;
+            color: white;
+            text-decoration: none;
+            padding: 0.6rem 1rem;
+            border-radius: 6px;
+            font-weight: 500;
+            transition: background-color 0.2s;
+        }
+        .btn:hover,
+        .btn:focus-visible {
+            background-color: #0b5ed7;
+        }
+        .btn:focus-visible {
+            outline: 2px solid #0a58ca;
+            outline-offset: 3px;
+        }
+        footer {
+            text-align: center;
+            padding: 1.5rem;
+            background-color: #222;
+            color: #ccc;
+            margin-top: 3rem;
+            font-size: 0.9rem;
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .card,
+            .btn {
+                transition: none;
+            }
+            .card:hover {
+                transform: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <img src="https://images.unsplash.com/photo-1517336714731-489689fd1ca8?w=800&amp;auto=format&amp;fit=crop&amp;q=80"
+             alt="রহমান ডিজিটাল টুলস ওয়ার্কস্টেশন">
+        <h1>রহমান ডিজিটাল টুলস</h1>
+        <p>ফটো এডিটিং, অফিস ও দৈনন্দিন কম্পিউটার কাজের সহজ সব ফ্রি টুলস এক জায়গায়</p>
+    </header>
+
+    <main class="container">
+        <section aria-labelledby="photo-tools">
+            <h2 id="photo-tools" class="section-title">ফটো ও ডিজাইন টুলস</h2>
+            <div class="grid">
+                <article class="card">
+                    <div>
+                        <h3 id="photopea"><span lang="en">Photopea</span> (ফটোশপের মতো)</h3>
+                        <p>কোনো সফটওয়্যার ইনস্টল ছাড়াই ব্রাউজারে PSD, JPG, PNG ফাইল এডিট ও পাসপোর্ট সাইজ ছবি তৈরি করুন।</p>
+                    </div>
+                    <a href="https://www.photopea.com/" target="_blank" rel="noopener" class="btn" id="open-photopea" aria-labelledby="open-photopea photopea">টুলটি খুলুন</a>
+                </article>
+
+                <article class="card">
+                    <div>
+                        <h3 id="background-remover">ব্যাকগ্রাউন্ড রিমুভার</h3>
+                        <p>ছবির ব্যাকগ্রাউন্ড এক ক্লিকেই পরিষ্কার ও পরিবর্তন করার জন্য দ্রুত অনলাইন টুল।</p>
+                    </div>
+                    <a href="https://www.remove.bg/" target="_blank" rel="noopener" class="btn" id="open-background-remover" aria-labelledby="open-background-remover background-remover">টুলটি খুলুন</a>
+                </article>
+
+                <article class="card">
+                    <div>
+                        <h3 id="image-resizer">ইমেজ রিসাইজ ও কম্প্রেস</h3>
+                        <p>অনলাইন চাকরির আবেদন বা সরকারি ফরমের জন্য ছবির সাইজ (KB/px) ঠিক করুন।</p>
+                    </div>
+                    <a href="https://www.iloveimg.com/" target="_blank" rel="noopener" class="btn" id="open-image-resizer" aria-labelledby="open-image-resizer image-resizer">টুলটি খুলুন</a>
+                </article>
+            </div>
+        </section>
+
+        <section aria-labelledby="office-tools">
+            <h2 id="office-tools" class="section-title">অফিস ও পিডিএফ টুলস</h2>
+            <div class="grid">
+                <article class="card">
+                    <div>
+                        <h3 id="pdf-tools">PDF টুলস (সব সমাধান)</h3>
+                        <p>PDF মার্জ, স্প্লিট, কম্প্রেস এবং Word থেকে PDF বা PDF থেকে Word কনভার্ট করুন।</p>
+                    </div>
+                    <a href="https://www.ilovepdf.com/" target="_blank" rel="noopener" class="btn" id="open-pdf-tools" aria-labelledby="open-pdf-tools pdf-tools">টুলটি খুলুন</a>
+                </article>
+
+                <article class="card">
+                    <div>
+                        <h3 id="microsoft-365"><span lang="en">Microsoft 365</span> (ফ্রি ওয়েব)</h3>
+                        <p>অনলাইনে Word, Excel এবং PowerPoint ব্যবহার করে ডকুমেন্ট তৈরি ও এডিট করুন।</p>
+                    </div>
+                    <a href="https://www.office.com/" target="_blank" rel="noopener" class="btn" id="open-microsoft-365" aria-labelledby="open-microsoft-365 microsoft-365">টুলটি খুলুন</a>
+                </article>
+
+                <article class="card">
+                    <div>
+                        <h3 id="google-docs" lang="en">Google Docs</h3>
+                        <p>সহজেই বাংলা ও ইংরেজি ডকুমেন্ট লেখা, সেভ করা এবং প্রিন্ট করার ফ্রি মাধ্যম।</p>
+                    </div>
+                    <a href="https://docs.google.com/" target="_blank" rel="noopener" class="btn" id="open-google-docs" aria-labelledby="open-google-docs google-docs">টুলটি খুলুন</a>
+                </article>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; ২০২৬ রহমান ডিজিটাল টুলস (<span lang="en">Rahman Digital Tools</span>) | সর্বস্বত্ব সংরক্ষিত</p>
+    </footer>
+</body>
+</html>
