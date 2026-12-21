@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>সহজ ফটো এডিটর</title>
+    <style>
+        :root {
+            --primary: #0f4c81;
+            --secondary: #f4f7fb;
+            --text-dark: #1e293b;
+            --border-color: #e2e8f0;
+            --accent: #2563eb;
+        }
+
+        body {
+            font-family: 'Hind Siliguri', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--secondary);
+            color: var(--text-dark);
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        header {
+            background-color: #0f4c81;
+            color: white;
+            padding: 1rem 2rem;
+            text-align: left;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 1.5rem;
+        }
+
+        .actions a {
+            color: white;
+            text-decoration: none;
+            font-size: 1rem;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+        }
+
+        main {
+            display: flex;
+            flex: 1;
+            overflow: hidden;
+        }
+
+        .sidebar {
+            width: 300px;
+            background: white;
+            border-right: 1px solid var(--border-color);
+            padding: 1rem;
+            overflow-y: auto;
+        }
+
+        .tool-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .tool-group h3 {
+            margin-top: 0;
+            font-size: 1rem;
+            color: var(--text-dark);
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 0.5rem;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+            margin-top: 0.5rem;
+        }
+
+        .btn {
+            background: #fff;
+            border: 1px solid #ccc;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn:hover {
+            background: #f1f5f9;
+        }
+
+        .btn.active {
+            background: #0f4c81;
+            color: white;
+            border-color: #0f4c81;
+        }
+
+        .slider-group {
+            margin-top: 0.5rem;
+        }
+
+        .slider-group label {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.9rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .canvas-area {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+            overflow: auto;
+        }
+
+        #editor-canvas {
+            max-width: 100%;
+            max-height: 100%;
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+            background: white;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>ফটো এডিটর</h1>
+    <div class="actions">
+        <a href="index.html">ফিরে যান</a>
+    </div>
+</header>
+
+<main>
+    <div class="sidebar">
+        <!-- Crop / Rotate -->
+        <div class="tool-group">
+            <h3>Crop & Rotate</h3>
+            <div class="button-group">
+                <button class="btn" onclick="rotate(-90)">↺ 90°</button>
+                <button class="btn" onclick="rotate(90)">↻ 90°</button>
+                <button class="btn" onclick="flip('H')">↔ Flip</button>
+            </div>
+        </div>
+
+        <!-- Filters -->
+        <div class="tool-group">
+            <h3>Filters</h3>
+            <div class="button-group">
+                <button class="btn active" onclick="setFilter('none')">Normal</button>
+                <button class="btn" onclick="setFilter('grayscale(100%)')">Grayscale</button>
+                <button class="btn" onclick="setFilter('sepia(100%)')">Sepia</button>
+                <button class="btn" onclick="setFilter('invert(100%)')">Invert</button>
+            </div>
+        </div>
+
+        <!-- Adjustments -->
+        <div class="tool-group">
+            <h3>Adjustments</h3>
+            <div class="slider-group">
+                <label>Brightness <span id="brightness-val">100%</span></label>
+                <input type="range" min="0" max="200" value="100" class="filter-slider" data-filter="brightness" oninput="applyFilters()">
+            </div>
+            <div class="slider-group">
+                <label>Contrast <span id="contrast-val">100%</span></label>
+                <input type="range" min="0" max="200" value="100" class="filter-slider" data-filter="contrast" oninput="applyFilters()">
+            </div>
+            <div class="slider-group">
+                <label>Saturation <span id="saturation-val">100%</span></label>
+                <input type="range" min="0" max="200" value="100" class="filter-slider" data-filter="saturate" oninput="applyFilters()">
+            </div>
+        </div>
+
+        <!-- Action / Save -->
+        <div class="tool-group">
+            <h3>Download</h3>
+            <button class="btn" style="width: 100%; background: #0f4c81; color: white;" onclick="downloadImage()">Download PNG</button>
+        </div>
+    </div>
+
+    <div class="canvas-area">
+        <canvas id="editor-canvas" width="600" height="400"></canvas>
+    </div>
+</main>
+
+<script>
+    const canvas = document.getElementById('editor-canvas');
+    const ctx = canvas.getContext('2d');
+    let img = new Image();
+    let rotation = 0;
+    let flipH = 1;
+    let currentFilter = 'none';
+    let filterValues = {
+        brightness: 100,
+        contrast: 100,
+        saturate: 100
+    };
+
+    // Initialize with a dummy image (or canvas)
+    ctx.fillStyle = '#f8fafc';
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.font = '24px sans-serif';
+    ctx.fillStyle = '#64748b';
+    ctx.textAlign = 'center';
+    ctx.fillText('Please upload or load an image', canvas.width/2, canvas.height/2);
+
+    function rotate(degree) {
+        rotation = (rotation + degree) % 360;
+        applyTransforms();
+    }
+
+    function flip(dir) {
+        if(dir === 'H') flipH *= -1;
+        applyTransforms();
+    }
+
+    function setFilter(filterStr, btn) {
+        currentFilter = filterStr;
+        // active state
+        document.querySelectorAll('.tool-group .btn').forEach(b => b.classList.remove('active'));
+    }
+
+    function applyFilters() {
+        filterValues.brightness = document.querySelector('[data-filter="brightness"]').value;
+        filterValues.contrast = document.querySelector('[data-filter="contrast"]').value;
+        filterValues.saturate = document.querySelector('[data-filter="saturate"]').value;
+
+        document.getElementById('brightness-val').innerText = filterValues.brightness + '%';
+        document.getElementById('contrast-val').innerText = filterValues.contrast + '%';
+        document.getElementById('saturation-val').innerText = filterValues.saturate + '%';
+
+        applyTransforms();
+    }
+
+    function applyTransforms() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        ctx.save();
+        ctx.translate(canvas.width / 2, canvas.height / 2);
+        ctx.rotate(rotation * Math.PI / 180);
+        ctx.scale(flipH, 1);
+        
+        const filterString = `brightness(${filterValues.brightness}%) contrast(${filterValues.contrast}%) saturate(${filterValues.saturate}%)`;
+        ctx.filter = filterString;
+
+        if (img.complete && img.src) {
+            ctx.drawImage(img, -img.width / 2, -img.height / 2);
+        }
+        ctx.restore();
+    }
+
+    function downloadImage() {
+        const link = document.createElement('a');
+        link.download = 'edited-photo.png';
+        link.href = canvas.toDataURL();
+        link.click();
+    }
+</script>
+
+</body>
+</html>
